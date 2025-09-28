@@ -1,0 +1,11 @@
+#!/bin/sh
+
+CONFIG="$HOME/.config/xss-lock/xss-lock.conf"
+LOCKER="/usr/bin/xlock" # predeterminado seguro
+
+if [ -f "$CONFIG" ]; then
+    CMD=$(grep '^command=' "$CONFIG" | cut -d= -f2-)
+    [ -n "$CMD" ] && LOCKER="$CMD"
+fi
+
+exec /usr/bin/xss-lock -- "$LOCKER"

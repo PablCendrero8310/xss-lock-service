@@ -1,0 +1,13 @@
+[Unit]
+Description=Ejecuta xss-lock usando ~/.config/xss-lock/xss-lock.conf
+After=graphical.target
+
+[Service]
+# Lanza el wrapper que lee el .conf y ejecuta el locker
+ExecStart=/usr/bin/xss-lock-wrapper
+Restart=always
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=%h/.Xauthority
+
+[Install]
+WantedBy=default.target
